@@ -67,8 +67,15 @@ npm run dev:ws  # Starts standalone backend server (:8788 / :8081)
 
 ---
 
-## 4. Current Deployment Status & Next Ops Steps
+## 4. Current Deployment Status (Live & Verified)
 
 - **GitHub Repo**: `https://github.com/tonylnng/game-hacker-deduction` (`main` branch).
-- **Target Domain**: `https://hacker-deduction.toniclab.ai` (DNS points to `129.121.103.43`).
-- **Pending Infrastructure Action**: `129.121.103.43` currently runs `shootingduel-proxy` (Caddy) on `:80/:443` without a site block for `hacker-deduction.toniclab.ai` (causing `ERR_SSL_PROTOCOL_ERROR` until deployed). Deploy with `docker-compose.cohost.yml` + `deploy/Caddyfile.cohost.example` once SSH access to `129.121.103.43` is provided, then verify `curl -fsS -I https://hacker-deduction.toniclab.ai` and `/api/health`.
+- **Live HTTPS URL**: `https://hacker-deduction.toniclab.ai` (HTTP/2 + HTTP/3 via Let's Encrypt TLS on Caddy).
+- **Production Host**: `tony@129.121.103.43` (`/home/tony/hacker-deduct-app`), deployed with `docker-compose.cohost.yml`:
+  - `hacker-deduct-web` (`:8443` internal TLS, `:8080/healthz`)
+  - `hacker-deduct-ws` (`:8444` internal TLS, `:8081/healthz`)
+  - Shared front-door Caddy (`shootingduel-proxy` attached to `hacker-deduct-net`, routing via `/home/tony/shootingduel-app/deploy/Caddyfile.proxy`, backup at `Caddyfile.proxy.bak-20261214`).
+- **Redeploy Command on `129.121.103.43`**:
+  ```bash
+  cd ~/hacker-deduct-app && git pull --ff-only && docker compose -f docker-compose.cohost.yml up -d --build
+  ```
