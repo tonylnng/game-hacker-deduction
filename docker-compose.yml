@@ -1,0 +1,71 @@
+name: hacker-deduct
+
+services:
+  hacker-deduct-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hacker-deduct-web:latest
+    container_name: hacker-deduct-web
+    restart: unless-stopped
+    networks:
+      - hacker-deduct-net
+    volumes:
+      - hacker-deduct-web-data:/data
+      - hacker-deduct-web-config:/config
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+  hacker-deduct-ws:
+    build:
+      context: .
+      dockerfile: Dockerfile.ws
+    image: hacker-deduct-ws:latest
+    container_name: hacker-deduct-ws
+    restart: unless-stopped
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    networks:
+      - hacker-deduct-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8081/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+  hacker-deduct-proxy:
+    image: caddy:2-alpine
+    container_name: hacker-deduct-proxy
+    restart: unless-stopped
+    depends_on:
+      - hacker-deduct-web
+      - hacker-deduct-ws
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    networks:
+      - hacker-deduct-net
+    volumes:
+      - ./deploy/Caddyfile.proxy:/etc/caddy/Caddyfile:ro
+      - hacker-deduct-proxy-data:/data
+      - hacker-deduct-proxy-config:/config
+
+networks:
+  hacker-deduct-net:
+    name: hacker-deduct-net
+    driver: bridge
+
+volumes:
+  hacker-deduct-web-data:
+    name: hacker-deduct-web-data
+  hacker-deduct-web-config:
+    name: hacker-deduct-web-config
+  hacker-deduct-proxy-data:
+    name: hacker-deduct-proxy-data
+  hacker-deduct-proxy-config:
+    name: hacker-deduct-proxy-config

@@ -1,0 +1,1322 @@
+:root {
+  --bg-deep: #060911;
+  --bg-panel: #0c1220;
+  --bg-panel-alt: #10182a;
+  --border-subtle: #1e293b;
+  --border-bright: #334155;
+  --cyan: #22d3ee;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --crimson: #ef4444;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --font-sans: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+.hacker-deduct-body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 15% 15%, #0f1c2e 0%, var(--bg-deep) 60%);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+code {
+  font-family: var(--font-mono);
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--cyan);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.hacker-deduct-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hacker-deduct-mono-muted,
+.hacker-deduct-muted {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.hacker-deduct-mono-muted {
+  font-family: var(--font-mono);
+}
+
+.hacker-deduct-text-red {
+  color: #f87171;
+  font-weight: 700;
+}
+
+.hacker-deduct-text-cyan {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+/* Toast */
+.hacker-deduct-toast {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;
+  padding: 0.65rem 1.15rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+}
+.hacker-deduct-toast.is-ok {
+  background: rgba(16, 185, 129, 0.92);
+  color: #03150e;
+}
+.hacker-deduct-toast.is-err {
+  background: rgba(239, 68, 68, 0.95);
+  color: #fff;
+}
+
+/* Buttons */
+.hacker-deduct-btn {
+  border: 1px solid var(--border-bright);
+  background: var(--bg-panel-alt);
+  color: var(--text-main);
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  font-family: inherit;
+}
+.hacker-deduct-btn:hover:not(:disabled) {
+  border-color: var(--cyan);
+  transform: translateY(-1px);
+}
+.hacker-deduct-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.hacker-deduct-btn-primary {
+  background: linear-gradient(135deg, #0891b2, #0e7490);
+  border-color: var(--cyan);
+  color: #fff;
+}
+.hacker-deduct-btn-secondary {
+  background: #162238;
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+.hacker-deduct-btn-tutorial {
+  background: linear-gradient(135deg, #059669, #047857);
+  border-color: #34d399;
+  color: #ecfdf5;
+}
+.hacker-deduct-btn-danger {
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  border-color: #f87171;
+  color: #fff;
+}
+.hacker-deduct-btn-danger-outline {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+.hacker-deduct-btn-ghost {
+  background: transparent;
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+}
+.hacker-deduct-btn-lg {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-size: 0.98rem;
+}
+
+/* Pills & Tags */
+.hacker-deduct-pill-live,
+.hacker-deduct-pill-archive,
+.hacker-deduct-pill-mod,
+.hacker-deduct-pill-move,
+.hacker-deduct-pill-trap {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+.hacker-deduct-pill-live {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+}
+.hacker-deduct-pill-archive {
+  background: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+.hacker-deduct-pill-mod {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+}
+.hacker-deduct-pill-move {
+  background: rgba(34, 211, 238, 0.16);
+  color: var(--cyan);
+}
+.hacker-deduct-pill-trap {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+/* Panels */
+.hacker-deduct-panel {
+  background: rgba(12, 18, 32, 0.9);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+.hacker-deduct-panel h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  color: var(--cyan);
+}
+
+/* Lobby */
+.hacker-deduct-lobby {
+  max-width: 1380px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.hacker-deduct-lobby-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.hacker-deduct-brand h1 {
+  margin: 0.35rem 0 0.2rem;
+  font-size: 1.65rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+.hacker-deduct-badge-live {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--emerald);
+}
+.hacker-deduct-subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+.hacker-deduct-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.hacker-deduct-lobby-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 1.2rem;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .hacker-deduct-lobby-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hacker-deduct-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.hacker-deduct-field input,
+.hacker-deduct-join-row input,
+.hacker-deduct-custom-news input {
+  background: #060a14;
+  border: 1px solid var(--border-bright);
+  color: var(--text-main);
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.hacker-deduct-room-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.hacker-deduct-join-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.hacker-deduct-join-row input {
+  flex: 1;
+}
+
+.hacker-deduct-tutorial-card {
+  margin-top: 1.2rem;
+  padding: 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: rgba(6, 78, 59, 0.22);
+}
+.hacker-deduct-tutorial-card-title {
+  font-weight: 700;
+  color: #6ee7b7;
+  margin-bottom: 0.35rem;
+}
+.hacker-deduct-tutorial-card p {
+  margin: 0 0 0.75rem;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+.hacker-deduct-tutorial-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hacker-deduct-room-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 0.8rem;
+}
+.hacker-deduct-room-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.hacker-deduct-room-code {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.14em;
+}
+.hacker-deduct-room-topbtns {
+  display: flex;
+  gap: 0.45rem;
+}
+.hacker-deduct-player-list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.84rem;
+}
+.hacker-deduct-bot-controls {
+  display: flex;
+  gap: 0.4rem;
+}
+.hacker-deduct-player-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.hacker-deduct-player-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  background: #080d19;
+  border: 1px solid var(--border-subtle);
+}
+.hacker-deduct-tag-host,
+.hacker-deduct-tag-bot {
+  font-style: normal;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  margin-left: 0.3rem;
+}
+.hacker-deduct-tag-host {
+  background: rgba(34, 211, 238, 0.2);
+  color: var(--cyan);
+}
+.hacker-deduct-tag-bot {
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--amber);
+}
+.hacker-deduct-role-preview {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+.hacker-deduct-waiting-note {
+  text-align: center;
+  padding: 0.75rem;
+  border-radius: 6px;
+  background: #080d19;
+  color: var(--amber);
+}
+
+.hacker-deduct-events-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.hacker-deduct-custom-news {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+.hacker-deduct-custom-news input {
+  flex: 1;
+}
+.hacker-deduct-scenario-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0.75rem;
+  max-height: 620px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+.hacker-deduct-scenario-card {
+  background: #080d19;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.85rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.hacker-deduct-scenario-card.is-clickable {
+  cursor: pointer;
+}
+.hacker-deduct-scenario-card.is-clickable:hover {
+  border-color: #38bdf8;
+}
+.hacker-deduct-scenario-card.is-selected {
+  border-color: var(--cyan);
+  background: rgba(8, 145, 178, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.4);
+}
+.hacker-deduct-scenario-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+.hacker-deduct-scenario-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+.hacker-deduct-target-org {
+  color: var(--cyan);
+}
+.hacker-deduct-real-headline {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.9);
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  margin-bottom: 0.45rem;
+}
+.hacker-deduct-scenario-brief {
+  margin: 0 0 0.45rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+.hacker-deduct-modifier-desc {
+  font-size: 0.78rem;
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+}
+
+/* Match Shell & Top HUD */
+.hacker-deduct-match-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem 1rem;
+  max-width: 1520px;
+  width: 100%;
+  margin: 0 auto;
+}
+.hacker-deduct-hud {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.1fr) minmax(300px, 1fr) auto;
+  gap: 0.85rem;
+  align-items: center;
+  background: rgba(10, 15, 28, 0.95);
+  border: 1px solid var(--border-bright);
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+}
+@media (max-width: 1180px) {
+  .hacker-deduct-hud {
+    grid-template-columns: 1fr;
+  }
+}
+.hacker-deduct-hud-world {
+  min-width: 0;
+}
+.hacker-deduct-hud-headline {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.84rem;
+}
+.hacker-deduct-hud-news-text {
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hacker-deduct-hud-modifier {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.28rem;
+  font-size: 0.76rem;
+  color: #fde68a;
+}
+
+.hacker-deduct-hud-meters {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hacker-deduct-meter {
+  flex: 1;
+}
+.hacker-deduct-meter-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  margin-bottom: 0.25rem;
+}
+.hacker-deduct-meter-track {
+  height: 9px;
+  background: #060911;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.hacker-deduct-meter-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+.hacker-deduct-meter-fill.is-exfil {
+  background: linear-gradient(90deg, #06b6d4, #10b981);
+}
+.hacker-deduct-meter-fill.is-trace {
+  background: linear-gradient(90deg, #f59e0b, #ef4444);
+}
+.hacker-deduct-meter-fill.is-breach {
+  background: linear-gradient(90deg, #0284c7, #22d3ee);
+}
+.hacker-deduct-timer-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  background: #070b14;
+  border: 1px solid var(--border-bright);
+  font-family: var(--font-mono);
+}
+.hacker-deduct-timer-pill span {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.hacker-deduct-hud-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.hacker-deduct-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hacker-deduct-role-badge.is-hacker {
+  background: rgba(6, 182, 212, 0.14);
+  border-color: var(--cyan);
+  color: #a5f3fc;
+}
+.hacker-deduct-role-badge.is-undercover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: var(--crimson);
+  color: #fecaca;
+}
+.hacker-deduct-proxy-tag {
+  font-family: var(--font-mono);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.hacker-deduct-mode-switch {
+  display: inline-flex;
+  border: 1px solid var(--border-bright);
+  border-radius: 7px;
+  overflow: hidden;
+  background: #070b14;
+}
+.hacker-deduct-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0.42rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hacker-deduct-mode-btn.is-active {
+  background: var(--cyan);
+  color: #04131c;
+}
+
+/* Tutorial Banner */
+.hacker-deduct-tutorial-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(6, 78, 59, 0.42), rgba(15, 23, 42, 0.92));
+  border: 1px solid rgba(52, 211, 153, 0.5);
+}
+.hacker-deduct-tutorial-tags {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+.hacker-deduct-tutorial-banner h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  color: #6ee7b7;
+}
+.hacker-deduct-tutorial-banner p {
+  margin: 0 0 0.25rem;
+  font-size: 0.86rem;
+}
+.hacker-deduct-tutorial-hint {
+  font-size: 0.8rem;
+  color: #fde68a;
+}
+.hacker-deduct-tutorial-banner-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+/* Mode 1: WebOS */
+.hacker-deduct-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.hacker-deduct-webos {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  grid-template-rows: minmax(270px, 1fr) minmax(250px, 0.95fr);
+  gap: 0.75rem;
+}
+@media (max-width: 960px) {
+  .hacker-deduct-webos {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+}
+.hacker-deduct-os-win {
+  background: #080d18;
+  border: 1px solid var(--border-bright);
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.hacker-deduct-win-title {
+  background: #111a2e;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.45rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--cyan);
+}
+.hacker-deduct-radar-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.5rem;
+}
+.hacker-deduct-radar-svg {
+  width: 100%;
+  max-height: 245px;
+}
+.hacker-deduct-svg-node.is-clickable {
+  cursor: pointer;
+}
+.hacker-deduct-intel-strip {
+  font-size: 0.78rem;
+  padding: 0.45rem 0.65rem;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 6px;
+}
+
+.hacker-deduct-syslog-list,
+.hacker-deduct-timeline-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 290px;
+}
+.hacker-deduct-syslog-row {
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  background: #050810;
+  border: 1px solid var(--border-subtle);
+}
+.hacker-deduct-syslog-row.is-mismatch,
+.hacker-deduct-timeline-card.is-mismatch {
+  border-color: #ef4444;
+  background: rgba(127, 29, 29, 0.25);
+}
+.hacker-deduct-syslog-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin-bottom: 0.22rem;
+}
+.hacker-deduct-syslog-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  color: var(--text-muted);
+}
+.hacker-deduct-log-ts {
+  color: #64748b;
+}
+.hacker-deduct-log-proxy {
+  color: var(--cyan);
+  font-weight: 700;
+}
+.hacker-deduct-log-code {
+  color: var(--amber);
+  font-weight: 700;
+}
+.hacker-deduct-log-crc {
+  color: #64748b;
+  font-size: 0.7rem;
+}
+.hacker-deduct-tag-mismatch {
+  color: #fecaca;
+  background: #b91c1c;
+  padding: 0.08rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.hacker-deduct-btn-pin {
+  background: transparent;
+  border: 1px solid var(--border-bright);
+  color: var(--text-main);
+  padding: 0.18rem 0.48rem;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.hacker-deduct-btn-pin.is-pinned {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: var(--amber);
+  color: #fde68a;
+}
+
+.hacker-deduct-chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: #0b1120;
+}
+.hacker-deduct-chip {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-bright);
+  background: #131c31;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+.hacker-deduct-chip.is-nav {
+  border-color: rgba(34, 211, 238, 0.5);
+  color: var(--cyan);
+}
+.hacker-deduct-chip.is-covert {
+  border-color: rgba(239, 68, 68, 0.6);
+  color: #fca5a5;
+  background: rgba(127, 29, 29, 0.25);
+}
+.hacker-deduct-chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.hacker-deduct-cli-output {
+  flex: 1;
+  padding: 0.6rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  overflow-y: auto;
+  max-height: 175px;
+  color: #a7f3d0;
+}
+.hacker-deduct-cli-sniff {
+  margin-top: 0.35rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 5px;
+  background: rgba(34, 211, 238, 0.14);
+  color: #67e8f9;
+}
+.hacker-deduct-cli-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.65rem;
+  border-top: 1px solid var(--border-subtle);
+  background: #050810;
+}
+.hacker-deduct-cli-prompt {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--emerald);
+}
+.hacker-deduct-cli-input-row input,
+.hacker-deduct-irc-input input {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  padding: 0.38rem 0.55rem;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.hacker-deduct-irc-feed {
+  flex: 1;
+  padding: 0.65rem;
+  overflow-y: auto;
+  max-height: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+}
+.hacker-deduct-irc-msg.is-sys {
+  color: #fde68a;
+}
+.hacker-deduct-irc-input {
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.5rem 0.65rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Mode 2: Tactical Deck */
+.hacker-deduct-tactical {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+.hacker-deduct-tactical-top {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 0.75rem;
+}
+@media (max-width: 980px) {
+  .hacker-deduct-tactical-top {
+    grid-template-columns: 1fr;
+  }
+}
+.hacker-deduct-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.65rem;
+}
+.hacker-deduct-section-head h2 {
+  margin: 0;
+}
+.hacker-deduct-node-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.65rem;
+}
+.hacker-deduct-node-card {
+  background: #070c17;
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  padding: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+.hacker-deduct-node-card.is-here {
+  border-color: var(--cyan);
+  background: rgba(8, 145, 178, 0.14);
+}
+.hacker-deduct-node-card.is-reachable {
+  cursor: pointer;
+  border-style: dashed;
+  border-color: #38bdf8;
+}
+.hacker-deduct-node-card.is-anomaly {
+  border-color: var(--crimson);
+}
+.hacker-deduct-node-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.3rem;
+}
+.hacker-deduct-node-kind {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.hacker-deduct-node-card h3 {
+  margin: 0;
+  font-size: 0.94rem;
+}
+.hacker-deduct-node-progress-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  margin-top: 0.25rem;
+}
+.hacker-deduct-anomaly-badge {
+  font-size: 0.75rem;
+  color: #fca5a5;
+  margin-top: 0.25rem;
+}
+.hacker-deduct-intel-card-note {
+  font-size: 0.75rem;
+  color: #6ee7b7;
+  background: rgba(6, 78, 59, 0.32);
+  padding: 0.32rem 0.45rem;
+  border-radius: 5px;
+  margin-top: 0.2rem;
+}
+
+.hacker-deduct-sniff-box {
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  padding: 0.5rem 0.7rem;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  margin-bottom: 0.55rem;
+}
+.hacker-deduct-timeline-card {
+  background: #070b14;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+}
+.hacker-deduct-timeline-card p {
+  margin: 0.3rem 0;
+  font-size: 0.82rem;
+}
+.hacker-deduct-timeline-head,
+.hacker-deduct-timeline-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+}
+
+.hacker-deduct-spoof-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+}
+.hacker-deduct-spoof-picker select {
+  background: #060911;
+  color: var(--text-main);
+  border: 1px solid var(--crimson);
+  border-radius: 5px;
+  padding: 0.3rem 0.5rem;
+}
+.hacker-deduct-cards-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.6rem;
+}
+.hacker-deduct-skill-card {
+  text-align: left;
+  background: linear-gradient(160deg, #111c33, #090e1a);
+  border: 1px solid #2b3d5c;
+  border-radius: 9px;
+  padding: 0.65rem 0.75rem;
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 110px;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.hacker-deduct-skill-card:hover:not(:disabled) {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+.hacker-deduct-skill-card.is-covert {
+  background: linear-gradient(160deg, #2d1118, #12080d);
+  border-color: rgba(239, 68, 68, 0.55);
+}
+.hacker-deduct-skill-card:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.hacker-deduct-skill-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+}
+.hacker-deduct-skill-head span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--cyan);
+}
+.hacker-deduct-skill-card.is-covert .hacker-deduct-skill-head span {
+  color: #fca5a5;
+}
+.hacker-deduct-skill-card p {
+  margin: 0.35rem 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+.hacker-deduct-skill-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+}
+
+/* Modals (Help, Briefing, Emergency Audit, Game Over) */
+.hacker-deduct-modal-backdrop,
+.hacker-deduct-briefing-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(3, 6, 12, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.hacker-deduct-briefing-card,
+.hacker-deduct-help-modal,
+.hacker-deduct-audit,
+.hacker-deduct-gameover {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-bright);
+  border-radius: 14px;
+  padding: 1.25rem;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+.hacker-deduct-briefing-card {
+  max-width: 560px;
+  text-align: center;
+}
+.hacker-deduct-help-modal {
+  max-width: 860px;
+}
+.hacker-deduct-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+.hacker-deduct-modal-head h2 {
+  margin: 0;
+}
+.hacker-deduct-help-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+@media (max-width: 720px) {
+  .hacker-deduct-help-summary {
+    grid-template-columns: 1fr;
+  }
+}
+.hacker-deduct-help-box {
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: #080d18;
+  border: 1px solid var(--border-subtle);
+}
+.hacker-deduct-help-box.is-hacker {
+  border-color: rgba(34, 211, 238, 0.4);
+}
+.hacker-deduct-help-box.is-undercover {
+  border-color: rgba(239, 68, 68, 0.45);
+}
+.hacker-deduct-help-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.hacker-deduct-help-table th,
+.hacker-deduct-help-table td {
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.45rem 0.5rem;
+  text-align: left;
+}
+
+.hacker-deduct-audit {
+  max-width: 1200px;
+}
+.hacker-deduct-audit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 0.9rem;
+}
+.hacker-deduct-audit-header h2 {
+  margin: 0.3rem 0 0;
+  font-size: 1.08rem;
+}
+.hacker-deduct-audit-timer {
+  font-family: var(--font-mono);
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid var(--crimson);
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+}
+.hacker-deduct-audit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.9rem;
+}
+@media (max-width: 960px) {
+  .hacker-deduct-audit-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.hacker-deduct-audit-col {
+  background: #080d19;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 360px;
+}
+.hacker-deduct-audit-col h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--cyan);
+}
+.hacker-deduct-evidence-list,
+.hacker-deduct-audit-chat-feed {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.hacker-deduct-vote-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.hacker-deduct-vote-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.65rem;
+  border-radius: 7px;
+  background: #0c1324;
+  border: 1px solid var(--border-subtle);
+}
+.hacker-deduct-vote-row.is-dead {
+  opacity: 0.45;
+}
+.hacker-deduct-vote-row.is-my-vote {
+  border-color: var(--amber);
+}
+.hacker-deduct-vote-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.hacker-deduct-vote-count {
+  font-family: var(--font-mono);
+  color: var(--amber);
+  font-weight: 700;
+}
+.hacker-deduct-cited-box {
+  margin-top: 0.2rem;
+  padding: 0.25rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(245, 158, 11, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #fde68a;
+}
+.hacker-deduct-citing-pill {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--amber);
+  margin-bottom: 0.3rem;
+}
+
+.hacker-deduct-gameover {
+  max-width: 920px;
+}
+.hacker-deduct-gameover-banner {
+  padding: 1rem;
+  border-radius: 10px;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.hacker-deduct-gameover-banner.is-hacker {
+  background: rgba(6, 182, 212, 0.16);
+  border: 1px solid var(--cyan);
+}
+.hacker-deduct-gameover-banner.is-undercover {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid var(--crimson);
+}
+.hacker-deduct-gameover-banner h2 {
+  margin: 0.3rem 0;
+}
+.hacker-deduct-gameover-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+@media (max-width: 760px) {
+  .hacker-deduct-gameover-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.hacker-deduct-reveal-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.hacker-deduct-reveal-item,
+.hacker-deduct-ledger-row {
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  background: #080d19;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+}
+.hacker-deduct-reveal-item {
+  display: flex;
+  justify-content: space-between;
+}
+.hacker-deduct-ledger-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 240px;
+  overflow-y: auto;
+}
+.hacker-deduct-gameover-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+.hacker-deduct-empty-log {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  padding: 0.6rem;
+}
