@@ -3,6 +3,8 @@
 多人即時**「真實世界事件 × 黑客劫案 × 反向臥底社交推理」**網頁遊戲 Prototype。  
 支援 **WebOS 模擬黑客桌面 ⇄ 戰術技能卡牌** 雙介面即時無縫切換、2 章新手互動教學沙盒、AI 擬真玩家補位，以及基於真實資安/科技 RSS 與可選 LLM 的平行世界劇本生成。
 
+> **完整技術架構、工作流程圖、Sequence Diagrams、協定與測試文件**：請見 [docs/TECHNICAL_DOCUMENT.md](docs/TECHNICAL_DOCUMENT.md)；接手開發與運維指引請見 [AGENTS.md](AGENTS.md)。
+
 ---
 
 ## 核心特色
@@ -43,15 +45,25 @@ npm run dev     # 啟動開發伺服器 (http://localhost:5173，已內建 /ws �
 
 ## 正式環境部署（`hacker-deduction.toniclab.ai`）
 
-本專案採用全套 `hacker-deduct-*` Docker Compose + Caddy 2 反向代理架構：
+本專案提供兩種 `hacker-deduct-*` Docker Compose + Caddy 2 HTTPS 部署模式：
+
+### 選項 A：獨立伺服器（80 / 443 Port 未被佔用）
 
 ```bash
-# 可選：設定 LLM API Key 啟用真實新聞 AI 劇本改編
-export GEMINI_API_KEY="your-key"
-
+cp .env.example .env   # 可選：填入 GEMINI_API_KEY 或 OPENAI_API_KEY
 docker compose up -d --build
 ```
 
 - `hacker-deduct-web`：編譯前端靜態資源並透過 Caddy 內部 HTTPS (`:8443`) 與 `/healthz` (`:8080`) 提供服務。
 - `hacker-deduct-ws`：純 Node 22 ESM 權威遊戲引擎與世界事件 API，透過內部 TLS (`:8444`) 與 `/healthz` (`:8081`) 運行。
 - `hacker-deduct-proxy`：對外綁定 `hacker-deduction.toniclab.ai`（自動申請 HTTPS 憑證），將 `/ws*` 與 `/api*` 導向 `hacker-deduct-ws`，其餘導向 `hacker-deduct-web`。
+
+### 選項 B：與現有 Caddy Proxy 共存同台 VPS（如 `129.121.103.43` 共用 `:80/:443`）
+
+若同台伺服器已有前門 Caddy（例如 `shootingduel-proxy`）佔用 80/443，請使用無外部 Port 衝突的 `docker-compose.cohost.yml` 並參考 [deploy/Caddyfile.cohost.example](deploy/Caddyfile.cohost.example)：
+
+```bash
+docker compose -f docker-compose.cohost.yml up -d --build
+docker network connect hacker-deduct-net shootingduel-proxy
+# 將 deploy/Caddyfile.cohost.example 中的 hacker-deduction.toniclab.ai 區塊加入前門 Caddyfile 後 reload
+```
